@@ -2,7 +2,7 @@
 
 A cloud-based security lab built on Vultr to practice Windows domain administration, centralized authentication log collection, Splunk detection engineering, and automated security triage using Shuffle and Slack.
 
-**Completed:** October 2026 · **Environment:** Personal, tutorial-guided lab (MyDFIR Active Directory 2.0)
+**Completed:** October 2026 · **Environment:** Personal lab 
 
 ## Architecture
 
