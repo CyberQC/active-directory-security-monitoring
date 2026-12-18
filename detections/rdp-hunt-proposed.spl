@@ -1,0 +1,3 @@
+index=mydfir-ad EventCode=4624 Logon_Type=10 Source_Network_Address!="-" Source_Network_Address!=""
+| stats count by _time ComputerName Source_Network_Address user Logon_Type
+| eval readable_time=strftime(_time,"%Y-%m-%d %H:%M:%S %z")

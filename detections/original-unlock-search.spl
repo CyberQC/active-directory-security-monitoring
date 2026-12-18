@@ -1,0 +1,2 @@
+index = mydfir-ad EventCode=4624 (Logon_Type=7) Source_Network_Address!="-" Source_Network_Address!=40.*
+|stats count by _time,ComputerName,Source_Network_Address,user,Logon_Type

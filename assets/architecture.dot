@@ -1,0 +1,25 @@
+digraph ADLab {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.28", nodesep="0.42", ranksep="0.58", fontname="DejaVu Sans", labelloc=t, label="", splines=polyline, dpi=160];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#94a3b8", fillcolor="#f8fafc", fontcolor="#172638", margin="0.25,0.16", penwidth=1.2];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#48647c", fontcolor="#334155", arrowsize=.65, penwidth=1.3];
+  subgraph cluster_vpc {
+    label="VULTR  |  PRIVATE VPC";
+    fontsize=11; fontcolor="#334155"; color="#94a3b8"; style="rounded"; margin=24;
+    dc [label="Domain controller\nAD DS / DNS\nWindows Security log", fillcolor="#edf4fc", color="#7da4ce"];
+    client [label="Domain-joined test endpoint\nWindows authentication events", fillcolor="#edf4fc", color="#7da4ce"];
+    splunk [label="Splunk Enterprise\nLinux SIEM  •  mydfir-ad index\nEvent 4624 detection", fillcolor="#edf4fc", color="#7da4ce"];
+    {rank=same; dc; client;}
+    client -> dc [label="Domain join / DNS",dir=both];
+    dc -> splunk [label="Universal Forwarder"];
+    client -> splunk [style=dashed,label="Intended endpoint telemetry\nexact forwarding not recovered"];
+  }
+  shuffle [label="Shuffle SOAR\nReceive Splunk alert via webhook\nMap result fields",fillcolor="#f1edff",color="#aa96d5"];
+  slack [label="Slack #soc-alerts\nAlert / user / time / source IP\nDELIVERY VERIFIED",fillcolor="#e7f7ee",color="#62a57c"];
+  approval [label="Email approval\nAnalyst decision\nCOMPLETION SELF-REPORTED",fillcolor="#fff4e1",color="#c99d55"];
+  disable [label="AD account disablement\nPLANNED / NOT VERIFIED",style="rounded,dashed,filled",fillcolor="#f3f4f6",color="#9ca3af"];
+  splunk -> shuffle [label="JSON webhook"];
+  shuffle -> slack [label="chat.postMessage",color="#34845a"];
+  shuffle -> approval [style=dashed,label="Approval request",color="#ad792b"];
+  approval -> disable [style=dashed,label="If approved",color="#9ca3af"];
+  {rank=same; slack; approval;}
+}

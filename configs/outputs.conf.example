@@ -1,0 +1,8 @@
+# ILLUSTRATIVE ONLY — not the historical exported file.
+# Replace with a trusted private receiving indexer and configure TLS
+# according to the deployment policy before use.
+[tcpout]
+defaultGroup = lab_indexer
+
+[tcpout:lab_indexer]
+server = SPLUNK_PRIVATE_ADDRESS:9997

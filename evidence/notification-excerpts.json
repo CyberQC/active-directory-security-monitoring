@@ -1,0 +1,22 @@
+{
+  "provenance": "Reduced, sanitized transcription of user-pasted Slack records, October 15, 2026. These excerpts are not a raw response or a single correlated execution.",
+  "slack_api_reported_at_utc": "2026-10-15T16:51:32Z",
+  "slack_api_excerpt": {
+    "action": "chat_postmessage",
+    "status": 200,
+    "body": {
+      "ok": true,
+      "warning": "missing_charset"
+    },
+    "success": true
+  },
+  "populated_notification_reported_at_utc": "2026-10-15T17:04:23Z",
+  "populated_notification": {
+    "alert": "MyDFIR-Unauthorized-Successful-Login-RDP",
+    "time_epoch_original": 1792082969.865,
+    "time_utc_derived": "2026-10-15T16:49:29.865Z",
+    "user": "[LAB_USER]",
+    "source_ip": "[REDACTED]"
+  },
+  "note": "The alert title is historical. The original query selected Logon_Type=7, an unlock, so the name alone does not establish unauthorized RDP."
+}
